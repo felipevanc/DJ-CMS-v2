@@ -41,3 +41,7 @@ Copiar `.env.example` a `.env.local`. No commitear `.env.local`.
 
 - Hook de pre-commit con gitleaks: activarlo en cada clon con `git config core.hooksPath .githooks` (requiere `winget install gitleaks.gitleaks`).
 - Dependabot y gitleaks también corren en CI.
+
+## Regla de arquitectura
+
+- **Este proyecto nunca accede a la base de datos.** Todo dato pasa por DJ-API-v2 (también S3/Linode, email, IA). Si falta un endpoint, se agrega en la API.
