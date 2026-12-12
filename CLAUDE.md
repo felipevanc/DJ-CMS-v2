@@ -36,3 +36,8 @@ src/lib/api/schema.d.ts  GENERADO desde OpenAPI: no editar a mano
 ## Configuración
 
 Copiar `.env.example` a `.env.local`. No commitear `.env.local`.
+
+## Seguridad
+
+- Hook de pre-commit con gitleaks: activarlo en cada clon con `git config core.hooksPath .githooks` (requiere `winget install gitleaks.gitleaks`).
+- Dependabot y gitleaks también corren en CI.

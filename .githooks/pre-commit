@@ -1,0 +1,7 @@
+#!/bin/sh
+# Frena el commit si hay algo con forma de secreto (requiere gitleaks instalado).
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "AVISO: gitleaks no está instalado; no se revisaron secretos. Instalar: winget install gitleaks.gitleaks"
+  exit 0
+fi
+exec gitleaks protect --staged --redact --verbose
